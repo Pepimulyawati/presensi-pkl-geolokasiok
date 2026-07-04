@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    # 1. Kirim semua file projek ke folder pkl.smksingaparna.sch.id di cPanel
+    - export DEPLOYPATH=/home/smksinga/pkl.smksingaparna.sch.id/
+    - /bin/rsync -av --exclude='.git' --exclude='node_modules' $OBJECTS $DEPLOYPATH
+    
+    # 2. Pindahkan isi folder public ke public_html (opsional, sesuaikan dengan struktur Anda)
+    # - /bin/cp -r /home/smksinga/pkl.smksingaparna.sch.id/public/* /home/smksinga/public_html/
